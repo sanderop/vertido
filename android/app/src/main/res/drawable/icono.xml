@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cono de vertido y la columna de café que cae. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#F4F6F8" android:pathData="M30,34 h48 v5 h-3 l-14,23 h-14 l-14,-23 h-3 z"/>
+    <path android:fillColor="#F4F6F8" android:pathData="M51,66 h6 v5 h-6 z M51,74 h6 v3 h-6 z M42,80 h24 v4 h-24 z"/>
+</vector>
