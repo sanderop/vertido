@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:vertido/calculo/entradas.dart';
-import 'package:vertido/comun/dispositivo.dart';
+import 'package:vertido/plataforma/dispositivo.dart';
 import 'package:vertido/guardado/almacen.dart';
 import 'package:vertido/inicio.dart';
 import 'package:vertido/main.dart';

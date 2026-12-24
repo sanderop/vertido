@@ -196,14 +196,21 @@ Casos de referencia:
 6. Todo funciona en modo avión
 7. Se entrega un APK firmado, instalable en Android 8.0 o superior
 
-## 11. Fuera de esta versión
+## 11. Versión web
 
-- iPhone: solo Android por ahora
+- Misma app en GitHub Pages, para usarla en iPhone desde la pantalla de inicio
+- Los datos quedan en el navegador de cada teléfono; nada se envía
+- Tras la primera carga completa funciona sin conexión
+- Sonido y pantalla activa según lo permita el navegador. En iPhone no hay vibración
+
+## 12. Fuera de esta versión
+
+- App nativa de iPhone: exige una Mac y firma de Apple
 - Avisos con la pantalla bloqueada: exige permisos extra
 - Publicación en Google Play: requiere cuenta de desarrollador
 - Sincronización en la nube, báscula Bluetooth, inglés, crear o quitar vertidos
 
-## 12. Preguntas abiertas
+## 13. Preguntas abiertas
 
 1. Nombre definitivo de la app
 2. Tamaños reales de tus equipos, para ajustar las dosis máximas

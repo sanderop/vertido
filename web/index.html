@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="description" content="Calcula y guía preparaciones de café filtrado.">
+  <meta name="theme-color" content="#F1F4F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1524" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Vertido">
+  <link rel="apple-touch-icon" href="icons/Icon-180.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Vertido</title>
+  <style>
+    body { background: #F1F4F8; color: #16203A; margin: 0; }
+    #cargando { position: fixed; inset: 0; display: grid; place-items: center; font: 500 18px system-ui, sans-serif; }
+    @media (prefers-color-scheme: dark) { body { background: #0F1524; color: #EDF1F8; } }
+  </style>
+</head>
+<body>
+  <div id="cargando" role="status">Cargando Vertido</div>
+  <script src="dispositivo.js"></script>
+  <script>
+    window.addEventListener('flutter-first-frame', () => document.getElementById('cargando')?.remove());
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

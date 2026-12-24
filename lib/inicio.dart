@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'calculadora/pantalla_calculadora.dart';
 import 'calculo/entradas.dart';
-import 'comun/dispositivo.dart';
+import 'plataforma/dispositivo.dart';
 import 'comun/piezas.dart';
 import 'guardado/almacen.dart';
 import 'guardado/pantalla_historial.dart';
@@ -87,6 +87,8 @@ class _InicioState extends State<Inicio> {
         ..showSnackBar(
           SnackBar(
             content: Text(texto),
+            // Por encima del botón Preparar, para no taparlo.
+            margin: const EdgeInsets.fromLTRB(16, 0, 16, 84),
             action: deshacer == null
                 ? null
                 : SnackBarAction(label: 'Deshacer', onPressed: deshacer),

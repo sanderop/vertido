@@ -248,6 +248,10 @@ void main() {
       await t.enterText(find.byType(TextField), 'Domingo');
       await tocarTexto(t, 'Aceptar');
       expect(find.text('Domingo'), findsWidgets);
+      expect(
+        find.widgetWithText(FilledButton, 'Preparar').hitTestable(),
+        findsOneWidget,
+      );
       await tocar(t, icono('Más café'));
       await tocarTexto(t, 'Guardar');
       await tocarTexto(t, 'Actualizar Domingo');

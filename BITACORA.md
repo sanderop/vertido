@@ -30,3 +30,14 @@
 | El agua editada se guarda como proporción | Al cambiar la dosis, la receta propia sigue sirviendo |
 | Mover un paso corre los siguientes | Conserva el ritmo sin editar cada tiempo |
 | Mismas tablas de datos | Las recetas de la 1.0 se abren sin conversión |
+
+## Versión web
+
+| Acción | Razón |
+|---|---|
+| SQLite también en el navegador | Mismo código de guardado que en Android |
+| Motor y fuentes servidos desde el propio sitio | Funciona sin conexión y sin pedir nada a terceros |
+| Rama `gh-pages` con el sitio compilado | No depende de permisos para automatizaciones |
+| Los avisos flotan sobre el botón Preparar | Lo tapaban unos segundos; se vio probando en el navegador |
+
+Probada en Chrome, con y sin conexión. Falta Safari en un iPhone real.

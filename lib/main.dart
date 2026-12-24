@@ -1,11 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:sqflite/sqflite.dart';
 
 import 'comun/tema.dart';
 import 'guardado/almacen.dart';
 import 'inicio.dart';
+import 'plataforma/android.dart'
+    if (dart.library.js_interop) 'plataforma/web.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,7 +15,7 @@ Future<void> main() async {
       'Barlow',
     ], await rootBundle.loadString('assets/fonts/OFL.txt'));
   });
-  final almacen = await Almacen.abrir(databaseFactory, 'vertido.db');
+  final almacen = await Almacen.abrir(fabricaDatos, 'vertido.db');
   final arranque = await leerArranque(almacen);
   runApp(
     App(

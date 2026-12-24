@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../calculo/entradas.dart';
 import '../calculo/preparacion.dart';
-import '../comun/dispositivo.dart';
+import '../plataforma/dispositivo.dart';
 import '../comun/formato.dart';
 import '../comun/tema.dart';
 import 'cronometro.dart';
