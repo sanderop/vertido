@@ -1,0 +1,6 @@
+- [x] Cálculo: casos de referencia e invariantes. Verifica: `flutter test test/calculo`
+- [x] Ajuste: un cambio a la vez. Verifica: `flutter test test/ajuste`
+- [x] Guardado: recetas, historial, última configuración. Verifica: `flutter test test/guardado`
+- [x] Calculadora: elegir todo y ver vertidos. Verifica: pruebas y captura
+- [x] Temporizador: avisos, pausa, salir y volver. Verifica: pruebas con reloj simulado
+- [x] APK firmado. Verifica: apksigner y contenido del manifiesto
