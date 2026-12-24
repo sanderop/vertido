@@ -10,6 +10,13 @@ String num1(double x) {
 String reloj(int segundos) =>
     '${segundos ~/ 60}:${(segundos % 60).toString().padLeft(2, '0')}';
 
+/// "1:35" o "95" -> 95. Nulo si no se entiende.
+double? leerReloj(String texto) {
+  final m = RegExp(r'^(?:(\d{1,2}):)?(\d{1,3})$').firstMatch(texto.trim());
+  if (m == null) return null;
+  return int.parse(m[1] ?? '0') * 60.0 + int.parse(m[2]!);
+}
+
 const _meses = [
   'ene', 'feb', 'mar', 'abr', 'may', 'jun', //
   'jul', 'ago', 'sep', 'oct', 'nov', 'dic',
@@ -27,4 +34,5 @@ String resumen(Entradas e) => [
   e.metodo.etiqueta,
   if (!e.metodo.esInmersion) e.vertido.etiqueta,
   if (e.bypassActivo) 'bypass',
+  if (e.plan != null) 'vertidos propios',
 ].join(', ');

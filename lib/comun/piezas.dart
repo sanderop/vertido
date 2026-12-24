@@ -35,6 +35,9 @@ class Selector extends StatelessWidget {
     required this.min,
     required this.max,
     required this.alCambiar,
+    this.contexto,
+    this.escrito,
+    this.leer = _leerNumero,
   });
 
   final String etiqueta;
@@ -44,6 +47,19 @@ class Selector extends StatelessWidget {
   final double min;
   final double max;
   final ValueChanged<double> alCambiar;
+
+  /// Distingue selectores repetidos para el lector de pantalla.
+  final String? contexto;
+
+  /// Texto inicial al escribir, si no es el número tal cual.
+  final String? escrito;
+  final double? Function(String) leer;
+
+  static double? _leerNumero(String t) =>
+      double.tryParse(t.replaceAll(',', '.'));
+
+  String get _nombre =>
+      [etiqueta.toLowerCase(), ?contexto?.toLowerCase()].join(' de ');
 
   void _mover(int sentido) =>
       alCambiar((valor + paso * sentido).clamp(min, max));
@@ -59,7 +75,7 @@ class Selector extends StatelessWidget {
             children: [
               _Boton(
                 icono: Icons.remove,
-                nombre: 'Menos ${etiqueta.toLowerCase()}',
+                nombre: 'Menos $_nombre',
                 accion: valor > min ? () => _mover(-1) : null,
               ),
               Expanded(
@@ -88,7 +104,7 @@ class Selector extends StatelessWidget {
               ),
               _Boton(
                 icono: Icons.add,
-                nombre: 'Más ${etiqueta.toLowerCase()}',
+                nombre: 'Más $_nombre',
                 accion: valor < max ? () => _mover(1) : null,
               ),
             ],
@@ -99,13 +115,14 @@ class Selector extends StatelessWidget {
   );
 
   Future<double?> _escribir(BuildContext context) async {
+    final entero = valor == valor.roundToDouble();
     final texto = await pedirTexto(
       context,
       titulo: etiqueta,
-      inicial: valor == valor.roundToDouble() ? '${valor.toInt()}' : '$valor',
+      inicial: escrito ?? (entero ? '${valor.toInt()}' : '$valor'),
       numerico: true,
     );
-    return texto == null ? null : double.tryParse(texto.replaceAll(',', '.'));
+    return texto == null ? null : leer(texto);
   }
 }
 
@@ -207,12 +224,15 @@ class _DialogoTextoState extends State<_DialogoTexto> {
       maxLength: widget.numerico ? null : 40,
       style: context.textos.titleLarge,
       keyboardType: widget.numerico
-          ? const TextInputType.numberWithOptions(decimal: true)
+          // El teclado numérico de muchos teléfonos no trae los dos puntos.
+          ? widget.inicial.contains(':')
+                ? TextInputType.datetime
+                : const TextInputType.numberWithOptions(decimal: true)
           : TextInputType.text,
       textCapitalization: TextCapitalization.sentences,
       inputFormatters: [
         if (widget.numerico)
-          FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
+          FilteringTextInputFormatter.allow(RegExp('[0-9.,:]')),
       ],
       textInputAction: TextInputAction.done,
       onSubmitted: (_) => _aceptar(),

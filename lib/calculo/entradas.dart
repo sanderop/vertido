@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'metodos.dart';
+import 'plan.dart';
 
 /// Gramos de agua que retiene cada gramo de café.
 const retencion = 2.0;
@@ -23,6 +24,7 @@ class Entradas {
     this.fuerza = Fuerza.fuerte,
     this.usaBypass = false,
     this._ratioCama,
+    this.plan,
   }) : gramos = _medio(gramos.clamp(gramosMin, gramosMax)),
        tazas = tazas.clamp(1, tazasMax),
        mlPorTaza = mlPorTaza.clamp(mlMin, mlMax),
@@ -56,6 +58,7 @@ class Entradas {
       fuerza: e('fuerza', Fuerza.values, d.fuerza),
       usaBypass: b('usaBypass'),
       ratioCama: j['ratioCama'] is num ? n('ratioCama', d.ratio) : null,
+      plan: Plan.fromJson(j['plan']),
     );
   }
 
@@ -83,6 +86,13 @@ class Entradas {
   final Fuerza fuerza;
   final bool usaBypass;
   final double? _ratioCama;
+
+  /// Vertidos modificados a mano. Nulo cuando se usan los sugeridos.
+  final Plan? plan;
+
+  /// Mismas entradas con otro plan; nulo vuelve a lo sugerido.
+  Entradas conPlan(Plan? nuevo) =>
+      Entradas.fromJson({...toJson(), 'plan': nuevo?.toJson()});
 
   /// Café total. Por tazas se redondea hacia arriba a medio gramo.
   double get cafe => porTazas
@@ -139,7 +149,18 @@ class Entradas {
     usaBypass: usaBypass ?? this.usaBypass,
     // Al cambiar el ratio final, la cama vuelve a su valor sugerido.
     ratioCama: ratioCama ?? (ratio == null ? _ratioCama : null),
+    // Un plan solo sirve para la secuencia de pasos en la que se hizo.
+    plan: _mismosPasos(metodo, vertido, sabor, fuerza) ? plan : null,
   );
+
+  bool _mismosPasos(Metodo? m, TipoVertido? v, Sabor? s, Fuerza? f) {
+    final mismoMetodo =
+        m == null || m == metodo || !m.esInmersion && !metodo.esInmersion;
+    return mismoMetodo &&
+        (v ?? vertido) == vertido &&
+        (s ?? sabor) == sabor &&
+        (f ?? fuerza) == fuerza;
+  }
 
   Map<String, Object?> toJson() => {
     'porTazas': porTazas,
@@ -157,6 +178,7 @@ class Entradas {
     'fuerza': fuerza.name,
     'usaBypass': usaBypass,
     'ratioCama': _ratioCama,
+    'plan': plan?.toJson(),
   };
 
   static double _medio(num x) => (x * 2).round() / 2;

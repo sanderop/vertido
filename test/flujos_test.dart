@@ -86,6 +86,59 @@ void main() {
     });
   });
 
+  group('editar vertidos', () {
+    testWidgets('cambia, muestra lo sugerido, guía y restaura', (t) async {
+      final m = await abrirApp(t, entradas: Entradas(gramos: 30));
+      await tocarTexto(t, 'Editar');
+      await tocar(t, icono('Más tiempo de vertido 1'));
+      await tocar(t, icono('Más báscula de bloom'));
+      await tocarTexto(t, 'Listo');
+      expect(find.text('Sugerido: 0:45'), findsOneWidget);
+      expect(find.text('Sugerido: 75 g'), findsOneWidget);
+      expect(find.text('0:50'), findsOneWidget);
+      expect((await m.almacen.ultimas()).plan!.inicios, [0, 50, 95, 140]);
+
+      await tocar(t, find.widgetWithText(FilledButton, 'Preparar'));
+      await t.tap(find.text('Empezar'));
+      await avanzar(t, m, 46);
+      expect(m.dispositivo.avisos, hasLength(1));
+      expect(find.text('80 g'), findsWidgets);
+      await t.tap(icono('Salir'));
+      await t.pump(const Duration(milliseconds: 400));
+      await t.tap(find.text('Salir'));
+      await t.pumpAndSettle();
+
+      await tocarTexto(t, 'Editar');
+      await tocarTexto(t, 'Usar sugeridos');
+      await tocarTexto(t, 'Listo');
+      expect(find.textContaining('Sugerido'), findsNothing);
+      expect((await m.almacen.ultimas()).plan, isNull);
+    });
+
+    testWidgets('se puede escribir el tiempo y guardarlo en receta', (t) async {
+      final m = await abrirApp(t, entradas: Entradas(gramos: 30));
+      await tocarTexto(t, 'Editar');
+      await tocarTexto(t, '1:30');
+      await t.enterText(find.byType(TextField), '1:42');
+      await tocarTexto(t, 'Aceptar');
+      await tocarTexto(t, 'Listo');
+      await tocarTexto(t, 'Guardar');
+      await t.enterText(find.byType(TextField), 'Mía');
+      await tocarTexto(t, 'Aceptar');
+      final r = (await m.almacen.recetas()).single;
+      expect(r.entradas.plan!.inicios, [0, 45, 102, 147]);
+    });
+
+    testWidgets('en inmersión solo se cambia la espera', (t) async {
+      await abrirApp(t, entradas: Entradas(metodo: Metodo.prensa));
+      await tocarTexto(t, 'Editar');
+      expect(find.text('Toda el agua'), findsNothing);
+      await tocar(t, icono('Más tiempo de baja el émbolo'));
+      expect(find.text('4:05'), findsOneWidget);
+      expect(find.text('Báscula'), findsNothing);
+    });
+  });
+
   group('temporizador', () {
     testWidgets('preparación completa hasta el historial', (t) async {
       final m = await abrirApp(t, entradas: Entradas(gramos: 30));

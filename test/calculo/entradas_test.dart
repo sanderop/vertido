@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vertido/calculo/entradas.dart';
 import 'package:vertido/calculo/metodos.dart';
+import 'package:vertido/calculo/plan.dart';
 
 void main() {
   test('nunca sale de los límites', () {
@@ -64,6 +65,7 @@ void main() {
       fuerza: Fuerza.media,
       usaBypass: true,
       ratioCama: 13,
+      plan: Plan.validar([0, 50, 100, 150], [0.2, 0.4, 0.7, 1]),
     );
     final leido = Entradas.fromJson(
       jsonDecode(jsonEncode(e.toJson())) as Map<String, Object?>,

@@ -22,3 +22,11 @@
 ## Imagen objetivo
 
 `/ui-taste` pide una imagen antes de programar. No había generador de imágenes, así que la guía fue la especificación y se revisaron capturas de cada pantalla (`test/capturas`).
+
+## V1.1: editar vertidos
+
+| Acción | Razón |
+|---|---|
+| El agua editada se guarda como proporción | Al cambiar la dosis, la receta propia sigue sirviendo |
+| Mover un paso corre los siguientes | Conserva el ritmo sin editar cada tiempo |
+| Mismas tablas de datos | Las recetas de la 1.0 se abren sin conversión |

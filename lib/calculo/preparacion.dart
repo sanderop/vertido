@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'entradas.dart';
 import 'metodos.dart';
+import 'plan.dart';
 
 /// Una acción de la preparación, en segundos desde el inicio.
 class Paso {
@@ -50,7 +51,7 @@ class Preparacion {
     final inmersion = e.metodo.inmersion;
     final pasos = inmersion == null
         ? _pasosCono(e, cafe, cama)
-        : _pasosInmersion(inmersion, cama);
+        : _pasosInmersion(inmersion, cama, e.plan);
     return Preparacion._(
       cafe: e.cafe,
       tandas: tandas,
@@ -93,9 +94,12 @@ typedef _Marca = ({String nombre, int inicio, double fraccion});
 const _finBloom = 45;
 
 List<Paso> _pasosCono(Entradas e, double cafe, int cama) {
-  final marcas = e.vertido == TipoVertido.cuatroSeis
-      ? _cuatroSeis(e.sabor, e.fuerza)
-      : _conBloom(e.vertido, cafe, cama);
+  final marcas = _conPlan(
+    e.vertido == TipoVertido.cuatroSeis
+        ? _cuatroSeis(e.sabor, e.fuerza)
+        : _conBloom(e.vertido, cafe, cama),
+    e.plan,
+  );
   final pasos = <Paso>[];
   var previo = 0;
   for (final (i, m) in marcas.indexed) {
@@ -119,6 +123,19 @@ List<Paso> _pasosCono(Entradas e, double cafe, int cama) {
   }
   return pasos;
 }
+
+/// Reemplaza tiempos y reparto por los de la persona, si corresponden.
+List<_Marca> _conPlan(List<_Marca> sugeridas, Plan? plan) =>
+    plan == null || plan.inicios.length != sugeridas.length
+    ? sugeridas
+    : [
+        for (final (i, m) in sugeridas.indexed)
+          (
+            nombre: m.nombre,
+            inicio: plan.inicios[i],
+            fraccion: plan.fracciones[i],
+          ),
+      ];
 
 List<_Marca> _conBloom(TipoVertido tipo, double cafe, int cama) {
   final intervalo = ((15 + cafe).clamp(30, 60) / 5).round() * 5;
@@ -151,22 +168,27 @@ List<_Marca> _cuatroSeis(Sabor sabor, Fuerza fuerza) => [
     ),
 ];
 
-List<Paso> _pasosInmersion(Inmersion i, int agua) => [
-  Paso(
-    nombre: 'Toda el agua',
-    inicio: 0,
-    duracion: (agua / 10).ceil(),
-    agua: agua,
-    acumulado: agua,
-  ),
-  Paso(
-    nombre: i.cierre,
-    inicio: i.espera,
-    duracion: 0,
-    agua: 0,
-    acumulado: agua,
-  ),
-];
+List<Paso> _pasosInmersion(Inmersion i, int agua, Plan? plan) {
+  final cierre = plan != null && plan.inicios.length == 2
+      ? plan.inicios.last
+      : i.espera;
+  return [
+    Paso(
+      nombre: 'Toda el agua',
+      inicio: 0,
+      duracion: min((agua / 10).ceil(), cierre),
+      agua: agua,
+      acumulado: agua,
+    ),
+    Paso(
+      nombre: i.cierre,
+      inicio: cierre,
+      duracion: 0,
+      agua: 0,
+      acumulado: agua,
+    ),
+  ];
+}
 
 /// Estimación: drena más lento cuanto más agua queda por pasar.
 int _drenaje(Paso ultimo) => min(60, 20 + (ultimo.agua * 0.3).round());

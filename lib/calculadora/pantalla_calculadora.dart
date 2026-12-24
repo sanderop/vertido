@@ -6,6 +6,7 @@ import '../calculo/preparacion.dart';
 import '../comun/formato.dart';
 import '../comun/piezas.dart';
 import '../comun/tema.dart';
+import 'pantalla_edicion.dart';
 import 'tabla_vertidos.dart';
 
 class PantallaCalculadora extends StatelessWidget {
@@ -55,7 +56,16 @@ class PantallaCalculadora extends StatelessWidget {
                 _Equipo(e, alCambiar),
                 if (p.aviso != null) _Aviso(e, p, alCambiar),
                 const SizedBox(height: 28),
-                TablaVertidos(e, p),
+                TablaVertidos(
+                  e,
+                  p,
+                  alEditar: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          PantallaEdicion(entradas: e, alCambiar: alCambiar),
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 28),
                 _Opciones(e, p, alCambiar),
               ],

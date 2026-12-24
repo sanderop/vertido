@@ -1,4 +1,4 @@
-# Spec: App de preparación de café, V1
+# Spec: App de preparación de café, V1.1
 
 Estado: **aprobada** el 2026-12-23. Nombre provisional: Vertido.
 
@@ -100,7 +100,15 @@ Si tu molienda es más fina que la sugerida, la app baja 2 °C, avisa del riesgo
 - Si sales de la app y vuelves, el tiempo sigue siendo correcto
 - Al terminar registra el tiempo real de drenaje y ofrece guardar en historial
 
-### 3.7 Recetas, historial y ajuste
+### 3.7 Edición de vertidos (V1.1)
+
+- Cada paso permite cambiar su tiempo y lo que debe marcar la báscula. El primero siempre empieza en 0:00 y el último siempre cierra en el total
+- Mover un tiempo corre los pasos siguientes lo mismo. Separación mínima: 10 s
+- Lo sugerido sigue visible junto a cada cambio, y se puede volver a ello
+- Al cambiar dosis, ratio o bypass se conservan los tiempos y las proporciones de agua. Al cambiar el tipo de vertido se vuelve a lo sugerido
+- Los cambios se guardan con la receta y el historial
+
+### 3.8 Recetas, historial y ajuste
 
 - Receta favorita: nombre y todas las entradas. Se puede abrir, editar y borrar
 - Historial: fecha, receta usada, tiempo real, calificación de 1 a 5 y nota de sabor
@@ -193,7 +201,7 @@ Casos de referencia:
 - iPhone: solo Android por ahora
 - Avisos con la pantalla bloqueada: exige permisos extra
 - Publicación en Google Play: requiere cuenta de desarrollador
-- Sincronización en la nube, báscula Bluetooth, inglés, vertidos personalizados
+- Sincronización en la nube, báscula Bluetooth, inglés, crear o quitar vertidos
 
 ## 12. Preguntas abiertas
 

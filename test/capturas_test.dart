@@ -101,6 +101,19 @@ void main() {
     await foto(t, 'opciones');
   });
 
+  testWidgets('editar vertidos', (t) async {
+    await abrir(t);
+    await t.tap(find.text('Editar'));
+    await t.pumpAndSettle();
+    await t.tap(find.byIcon(Icons.add).at(1));
+    await t.tap(find.byIcon(Icons.add).first);
+    await t.pumpAndSettle();
+    await foto(t, 'editar');
+    await t.tap(find.text('Listo'));
+    await t.pumpAndSettle();
+    await foto(t, 'calculadora_editada');
+  });
+
   testWidgets('modo oscuro', (t) async {
     t.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
     addTearDown(t.platformDispatcher.clearAllTestValues);
